@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cafe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f5f5f5;
+}
+
+/* DARK MODE */
+.dark {
+    background: #121212;
+    color: white;
+}
+
+/* HEADER */
+header {
+    background: #2c1810;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* NAV */
+nav {
+    background: #3e2723;
+    padding: 12px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+}
+nav a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+}
+
+/* HERO */
+.hero-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+.hero-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.overlay-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    background: rgba(0,0,0,0.6);
+    padding: 40px;
+    color: white;
+    border-radius: 12px;
+}
+
+/* SECTION */
+section {
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.card {
+    background: white;
+    margin: 15px;
+    padding: 15px;
+    width: 260px;
+    border-radius: 10px;
+}
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* FLEX */
+.flex-box {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+.flex-img img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 12px;
+}
+.flex-content {
+    flex: 1;
+}
+
+/* CONTACT */
+.contact-form {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+button {
+    background: #3e2723;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* REVIEW */
+.review-form {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+#stars span {
+    font-size: 25px;
+    cursor: pointer;
+    color: gray;
+}
+
+#stars span.active {
+    color: gold;
+}
+
+.review-card {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.review-card button {
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    background: #2c1810;
+    color: white;
+    padding: 40px 20px;
+}
+.footer-container {
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.footer-links a,
+.footer-social a {
+    display: block;
+    color: #ccc;
+    margin: 5px 0;
+    text-decoration: none;
+}
+.footer-copy {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .flex-box { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- DARK BUTTON -->
+<button onclick="toggleDark()" 
+style="position:fixed; top:20px; right:20px; padding:10px; border:none; background:black; color:white; border-radius:50px;">
+🌙
+</button>
+
+<header>
+<h1>My Cafe</h1>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#menu">Menu</a>
+<a href="#about">About</a>
+<a href="gallery.html">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+<div class="hero-container">
+<img src="cafe1.jpg">
+<div class="overlay-text">
+<h2>Welcome to My Cafe</h2>
+<p>Enjoy the best coffee experience</p>
+</div>
+</div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+<h2>Our Menu</h2>
+<div class="menu">
+<div class="card"><img src="cafe2.jpg"><h3>Espresso</h3></div>
+<div class="card"><img src="cafe3.png"><h3>Latte</h3></div>
+<div class="card"><img src="cafe4.webp"><h3>Croissant</h3></div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>About Us</h2>
+<div class="flex-box">
+<div class="flex-img">
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085">
+</div>
+<div class="flex-content">
+<p>My Cafe is a cozy place where coffee meets comfort.</p>
+</div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+<h2>Customer Reviews</h2>
+
+<div class="review-form">
+<label>Rate Us:</label>
+<div id="stars">
+<span onclick="setRating(1)">⭐</span>
+<span onclick="setRating(2)">⭐</span>
+<span onclick="setRating(3)">⭐</span>
+<span onclick="setRating(4)">⭐</span>
+<span onclick="setRating(5)">⭐</span>
+</div>
+
+<input type="text" id="reviewInput" placeholder="Write your review">
+<button onclick="addReview()">Submit Review</button>
+</div>
+
+<div id="reviewList"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact Us</h2>
+<div class="flex-box">
+<div class="flex-img">
+<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+<p>Email: ishikakalyan007@gmail.com</p>
+<a href="https://www.google.com/maps" target="_blank">📍 View Map</a>
+</div>
+
+<div class="flex-content contact-form">
+<form id="contactForm">
+<input type="text" id="name" placeholder="Name" required>
+<input type="email" id="email" placeholder="Email" required>
+<textarea id="message" placeholder="Message" required></textarea>
+<button type="submit">Send</button>
+</form>
+</div>
+</div>
+
+<iframe src="https://www.google.com/maps?q=Rajasthan&output=embed" width="100%" height="300"></iframe>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-container">
+<div>
+<h3>My Cafe</h3>
+<p>Enjoy premium coffee and relax.</p>
+</div>
+
+<div class="footer-links">
+<a href="#home">Home</a>
+<a href="#menu">Menu</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+
+<div class="footer-social">
+<a href="#">Instagram</a>
+<a href="#">Twitter</a>
+<a href="#">LinkedIn</a>
+</div>
+</div>
+
+<p class="footer-copy">© 2026 My Cafe</p>
+</footer>
+
+<!-- JS -->
+<script>
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+let rating = 0;
+
+function setRating(star){
+rating = star;
+
+let stars = document.querySelectorAll("#stars span");
+stars.forEach((s, i) => {
+if(i < star){
+s.classList.add("active");
+} else {
+s.classList.remove("active");
+}
+});
+}
+
+
+
+// REVIEW
+function addReview(){
+    let text = document.getElementById("reviewInput").value;
+
+    if(text === "" || rating === 0){
+        alert("Please add rating and review!");
+        return;
+    }
+
+    let div = document.createElement("div");
+    div.className = "review-card";
+
+    let stars = "⭐".repeat(rating);
+
+    div.innerHTML = `
+        <p><strong>${stars}</strong></p>
+        <p>${text}</p>
+        <button onclick="this.parentElement.remove()" 
+        style="background:red; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer;">
+        Delete
+        </button>
+    `;
+
+    document.getElementById("reviewList").appendChild(div);
+
+    document.getElementById("reviewInput").value = "";
+    rating = 0;
+
+    document.querySelectorAll("#stars span").forEach(s => s.classList.remove("active"));
+}
+</script>
+
+
+
+
+<!-- EMAILJS  -->
+<script>
+(function(){
+emailjs.init("zLFi1h1nH6zupjOcv");
+})();
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+const params = {
+from_name: document.getElementById("name").value,
+email: document.getElementById("email").value,
+message: document.getElementById("message").value
+};
+
+emailjs.send("service_scs3qwm", "template_ht4pkpi", params)
+.then(() => {
+alert("Message Sent!");
+})
+.catch(() => {
+alert("Failed!");
+});
+});
+</script>
+
+</body>
+</html>
